@@ -62,102 +62,85 @@ session_start();
 
 <script type="text/javascript">
 
-    window.onload = function Salida(){
-      setTimeout('ejecutar()',hora());
+window.onload = function () {
 
+    var tiempo = hora();
+
+    if (tiempo > 0) {
+        setTimeout(ejecutar, tiempo);
     }
 
-    function hora(){
-        horaActual=new Date();
-        horaProgramada=new Date();
-        horaProgramada.setHours(23);
-        horaProgramada.setMinutes(55);
-        horaProgramada.setSeconds(0);
-        return horaProgramada.getTime() - horaActual.getTime();
+};
 
-    }
+function hora() {
 
-    function ejecutar(){
-      hora();
-      if (hora()==0) {
-        window.location=("../Salida/salidaReporte.php");
-        //alert('que pedo prro');
-      }else {
+    var horaActual = new Date();
+    var horaProgramada = new Date();
 
-      }
-    }
-</script>
-
-<?php
-    if(isset($_POST['enviar'])){
-
-
-      if (!$conexion) {
-?>
-          <script type="text/javascript">
-            alert("Error al realizar la conexión");
-          </script>';
-<?php
-        exit();
-      }
-
-
-
-  $nom_cte=addslashes($_POST['nombre']);
-  $rfc_cte=addslashes($_POST['rfc']);
-  $dir=addslashes($_POST['dir']);
-  $obs=addslashes($_POST['obs']);
-  $clasif=addslashes($_POST['clasif']);
-  $ruta=addslashes($_POST['ruta']);
-  $tipo_pago=addslashes($_POST['tipo_pago']);
-
-
-       $query = "INSERT INTO clientes (nombre,rfc,dir,obs,clasif,ruta,tipo_pago) VALUES ('$nom_cte','$rfc_cte','$dir','$obs','$clasif','$ruta','$tipo_pago')";
-
-       if (mysqli_query($conexion, $query)) {
-
-?>
-            <script type="text/javascript">
-            alert("Se insertaron correctamente los datos");
-            </script>
-<?php
-            mysqli_close($conexion);
-        }else {
-?>
-            <script type="text/javascript">
-            alert("Error al insertar los datos\n Se insertaron datos existentes");
-            </script>
-<?php
-
-        }
-  }
-
-?>
-
-<script type="text/javascript">
-
-window.onload = function Salida(){
-  setTimeout('ejecutar()',hora());
-
-}
-
-function hora(){
-    horaActual=new Date();
-    horaProgramada=new Date();
-    horaProgramada.setHours(0);
-    horaProgramada.setMinutes(18);
+    horaProgramada.setHours(23);
+    horaProgramada.setMinutes(55);
     horaProgramada.setSeconds(0);
+    horaProgramada.setMilliseconds(0);
+
     return horaProgramada.getTime() - horaActual.getTime();
-
 }
 
-function ejecutar(){
-  hora();
-  if (hora()==0) {
-    window.location=("../Salida/salidaReporte.php");
-    //alert('que pedo prro');
-  }else {
-
-  }
+function ejecutar() {
+    window.location.href = "../Salida/salidaReporte.php";
 }
+
 </script>
+
+<?php
+
+if(isset($_POST['enviar'])){
+
+    if(!$conexion){
+
+        ?>
+        <script type="text/javascript">
+            alert("Error al realizar la conexión");
+        </script>
+        <?php
+
+        exit();
+    }
+
+    $nom_cte   = addslashes($_POST['nombre']);
+    $rfc_cte   = addslashes($_POST['rfc']);
+    $dir       = addslashes($_POST['dir']);
+    $obs       = addslashes($_POST['obs']);
+    $clasif    = addslashes($_POST['clasif']);
+    $ruta      = addslashes($_POST['ruta']);
+    $tipo_pago = addslashes($_POST['tipo_pago']);
+
+    $query = "INSERT INTO clientes
+              (nombre,rfc,dir,obs,clasif,ruta,tipo_pago)
+              VALUES
+              ('$nom_cte','$rfc_cte','$dir','$obs','$clasif','$ruta','$tipo_pago')";
+
+    if(mysqli_query($conexion, $query)){
+
+        ?>
+        <script type="text/javascript">
+            alert("Se insertaron correctamente los datos");
+        </script>
+        <?php
+
+        mysqli_close($conexion);
+
+    }else{
+
+        $error = mysqli_error($conexion);
+
+        ?>
+        <script type="text/javascript">
+            alert("Error al insertar los datos:\n<?php echo addslashes($error); ?>");
+        </script>
+        <?php
+
+        echo "<br><b>Error MySQL:</b> " . $error;
+    }
+}
+
+?>

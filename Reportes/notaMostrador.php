@@ -240,6 +240,9 @@ $pdf->Cell(70,6,utf8_decode($venta->direccion),0,0,'L');
 
 }
 
-$pdf->Output("NOTA ".$venta->id.".pdf","D");
+// $pdf->Output("NOTA ".$venta->id.".pdf","D");
+  $nombreArchivo = "NOTA_".$ceros.$venta->id."_".date("Ymd_His").".pdf";
+
+  $pdf->Output($nombreArchivo, "D");
 
  ?>
