@@ -17,7 +17,7 @@ $sql = "
         GROUP_CONCAT(
 			P.id_producto,
 			'|#|',
-			pv.descripcion,
+			IFNULL(pv.descripcion, ''),
 			'|#|',
 			pv.cantidad,
 			'|#|',
@@ -31,7 +31,6 @@ $sql = "
         ON pv.id_venta = v.id
     INNER JOIN pasteles p
         ON p.id_producto = pv.id_producto
-    WHERE DATE(v.fecha) = CURDATE()
     GROUP BY v.id
     ORDER BY v.id DESC
     LIMIT 20
@@ -100,6 +99,10 @@ $ventas = $sentencia->fetchAll(PDO::FETCH_OBJ);
 
                     <th class="bg-success text-center text-white">
                         Total
+                    </th>
+
+                    <th class="bg-success text-center text-white">
+                        Ver nota
                     </th>
                 </tr>
 
@@ -204,6 +207,12 @@ $ventas = $sentencia->fetchAll(PDO::FETCH_OBJ);
 
                         <td class="text-center">
                             $ <?php echo number_format($venta->total, 2); ?>
+                        </td>
+
+                        <td class="text-center">
+                            <a class="btn btn-warning" href="<?php echo "../Reportes/notaMaestra.php?id=" . $venta->id ?>">
+                                <i class="fa fa-edit"></i>
+                            </a>
                         </td>
 
                     </tr>

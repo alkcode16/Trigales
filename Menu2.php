@@ -111,6 +111,10 @@
   </div>
   <marquee class="mt-5 display-4">¡EL SABOR DE LA CALIDAD!</marquee>
 
+  <a href="respaldo.php" class="btn btn-success">
+    Generar respaldo
+  </a>
+
 </body>
 
 <script src="js/bootstrap.min.js"></script>

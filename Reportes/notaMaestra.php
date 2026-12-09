@@ -53,7 +53,7 @@
     if ($idVenta > 0) {
         // Consulta preparada segura para reimprimir una venta específica por ID
         $sql = $sqlBase . " WHERE v.id = :id " . $groupBy . " LIMIT 1";
-        $sentencia = $base_de_datos->prepare($sql);
+        $sentencia = $conexion->prepare($sql);
         $sentencia->execute([':id' => $idVenta]);
     } else {
         // Consulta para imprimir automáticamente la última venta registrada

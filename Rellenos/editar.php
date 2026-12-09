@@ -1,7 +1,7 @@
 <?php
 	include_once ("../Conexion/autorizacion.php");
 	include_once ("../Conexion/base_de_datos.php");
-	include_once ("./encabezado.php");
+	include("encabezado.php");
 	if(!isset($_GET["id"])) exit();
 	$id = $_GET["id"];
 	$sentencia = $conexion->prepare("SELECT * FROM rellenos WHERE id = ?");
