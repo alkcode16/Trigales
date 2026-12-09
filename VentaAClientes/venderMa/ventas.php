@@ -1,10 +1,43 @@
 <?php
+	require_once("../../Conexion/autorizacion.php");
+	require_once("../../Conexion/base_de_datos.php");
 
- include_once "encabezado2.php" ?>
-<?php
-require("../../Conexion/base_de_datos.php");
-$sentencia = $base_de_datos->query("SELECT ventas.total, ventas.fecha, ventas.id,ventas.nombre,ventas.pago,ventas.rfc,ventas.direccion, GROUP_CONCAT(	pasteles.id_producto, '..',  pasteles.pastel, '..', productos_vendidos.cantidad, '..', productos_vendidos.precio, '..', productos_vendidos.subtotal SEPARATOR '__') AS pasteles FROM ventas INNER JOIN productos_vendidos ON productos_vendidos.id_venta = ventas.id INNER JOIN pasteles ON pasteles.id_producto = productos_vendidos.id_producto GROUP BY ventas.id ORDER BY ventas.id DESC LIMIT 1;");
-$ventas = $sentencia->fetchAll(PDO::FETCH_OBJ);
+	include_once "encabezado2.php";
+
+	$sql = "
+	SELECT
+		ventas.total,
+		ventas.fecha,
+		ventas.id,
+		ventas.nombre,
+		ventas.pago,
+		ventas.rfc,
+		ventas.direccion,
+		GROUP_CONCAT(
+			pasteles.id_producto,
+			'|#|',
+			productos_vendidos.descripcion,
+			'|#|',
+			productos_vendidos.cantidad,
+			'|#|',
+			productos_vendidos.precio,
+			'|#|',
+			productos_vendidos.subtotal
+			SEPARATOR '|@@|'
+		) AS pasteles
+	FROM ventas
+	INNER JOIN productos_vendidos
+		ON productos_vendidos.id_venta = ventas.id
+	INNER JOIN pasteles
+		ON pasteles.id_producto = productos_vendidos.id_producto
+	GROUP BY ventas.id
+	ORDER BY ventas.id DESC
+	LIMIT 1
+	";
+
+	$sentencia = $conexion->query($sql);
+	$ventas = $sentencia->fetchAll(PDO::FETCH_OBJ);
+
 ?>
 
 <script type="text/javascript">
@@ -85,8 +118,10 @@ function ejecutar(){
 							</thead>
 							<tbody>
 								<?php
-				 foreach(explode("__", $venta->pasteles) as $productosConcatenados){
-								$producto = explode("..", $productosConcatenados)
+				//  foreach(explode("__", $venta->pasteles) as $productosConcatenados){
+				// 				$producto = explode("..", $productosConcatenados)
+				foreach (explode('|@@|', $venta->pasteles) as $productosConcatenados) {
+    				$producto = explode('|#|', $productosConcatenados);
 								?>
 								<tr>
 									<td><?php echo $producto[0] ?></td>

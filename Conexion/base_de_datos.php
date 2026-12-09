@@ -1,15 +1,25 @@
 <?php
 
-$contraseña = "";
-$usuario = "root";
-$nombre_base_de_datos = "pasteleria";
-try{
-	$base_de_datos = new PDO('mysql:host=localhost;dbname=' . $nombre_base_de_datos, $usuario, $contraseña);
-	 $base_de_datos->query("set names utf8;");
-    $base_de_datos->setAttribute(PDO::ATTR_EMULATE_PREPARES, FALSE);
-    $base_de_datos->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $base_de_datos->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_OBJ);
-}catch(Exception $e){
-	echo "Ocurrió algo con la base de datos: " . $e->getMessage();
-}
+    $host = "localhost";
+    $base = "pasteleria";
+    $usuario = "root";
+    $password = "";
+
+    try {
+
+        $conexion = new PDO(
+            "mysql:host=$host;dbname=$base;charset=utf8mb4",
+            $usuario,
+            $password
+        );
+
+        $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $conexion->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
+        $conexion->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
+    } catch (PDOException $e) {
+
+        die("Error de conexión: " . $e->getMessage());
+
+    }
 ?>

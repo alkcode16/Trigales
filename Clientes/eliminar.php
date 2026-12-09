@@ -1,12 +1,13 @@
 <?php
-if(!isset($_GET["id"])) exit();
-$id = $_GET["id"];
-include_once "../Conexion/base_de_datos.php";
+    include_once "../Conexion/base_de_datos.php";
 
-$sentencia = $base_de_datos->prepare("DELETE FROM clientes WHERE id_nombre=?");
-$sentencia->execute([$id]);
+    if(!isset($_GET["id"])) exit();
+    $id = $_GET["id"];
 
-header("Location: muestraClientes.php");
+    $sentencia = $conexion->prepare("DELETE FROM clientes WHERE id_nombre=?");
+    $sentencia->execute([$id]);
+
+    header("Location: muestraClientes.php");
 
 // if($sentencia === TRUE){
 

@@ -1,4 +1,5 @@
 <?php
+include_once "../Conexion/base_de_datos.php";
 
 #Salir si alguno de los datos no está presente
 if(
@@ -9,12 +10,11 @@ if(
 
 #Si todo va bien, se ejecuta esta parte del código...
 
-include_once "../Conexion/base_de_datos.php";
 $id = $_POST["id"];
 $nombre= $_POST["nombre"];
 $precio = $_POST["precio"];
 
-$sentencia = $base_de_datos->prepare("UPDATE rellenos SET nombreRelleno = ?, precio = ? WHERE id = ?");
+$sentencia = $conexion->prepare("UPDATE rellenos SET nombreRelleno = ?, precio = ? WHERE id = ?");
 $resultado = $sentencia->execute([$nombre, $precio, $id]);
 //nueva liena
 //$resultado->closeCursor();

@@ -1,20 +1,48 @@
 <?php
-session_start();
-    require_once("../Conexion/conexion.php");
+    require_once("../Conexion/autorizacion.php");
+    require_once("../Conexion/base_de_datos.php");
 
-       if($_SESSION['user']==null || $_SESSION['user']==''){
-         echo '<br>';
-         echo '<br>';
-         echo '<center> Usted no tiene autorización </center>';
-         echo '<br>';
-         echo '<br>';
-         echo '<center> Inicie sesión de forma correcta </center>';
-         echo '<br>';
-         echo '<br>';
-        echo '<center><a href="../index.php">Iniciar sesión</a></center>';
-         die();
-         //require_once("../Conexion/autorizacion.php");
-       }
+    $mensajeAlerta = "";
+
+// Procesamiento del formulario con PDO
+if (isset($_POST['enviar'])) {
+    // Convertimos a mayúsculas desde PHP también por seguridad
+    $nom_cte   = mb_strtoupper(trim($_POST['nombre']), 'UTF-8');
+    $rfc_cte   = mb_strtoupper(trim($_POST['rfc']), 'UTF-8');
+    $dir       = mb_strtoupper(trim($_POST['dir']), 'UTF-8');
+    $obs       = mb_strtoupper(trim($_POST['obs'] ?? ''), 'UTF-8');
+    $clasif    = trim($_POST['clasif']);
+    $ruta      = trim($_POST['ruta']);
+    $tipo_pago = mb_strtoupper(trim($_POST['tipo_pago']), 'UTF-8');
+
+    try {
+        $sql = "INSERT INTO clientes 
+                (nombre, rfc, dir, obs, clasif, ruta, tipo_pago) 
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        $sentencia = $conexion->prepare($sql);
+        $sentencia->execute([
+            $nom_cte,
+            $rfc_cte,
+            $dir,
+            $obs,
+            $clasif,
+            $ruta,
+            $tipo_pago
+        ]);
+
+        // Cerrar conexión en PDO (opcional, PHP la cierra al finalizar el script)
+        $conexion = null;
+
+        $mensajeAlerta = '<script>alert("Se insertaron correctamente los datos");</script>';
+
+    } catch (PDOException $e) {
+        $errorSeguro = addslashes($e->getMessage());
+        $mensajeAlerta = '
+            <script>alert("Error al insertar los datos:\n' . $errorSeguro . '");</script>
+            <br><b>Error MySQL:</b> ' . htmlspecialchars($e->getMessage());
+    }
+}
 
 ?>
 
@@ -57,6 +85,8 @@ session_start();
         <br>
           <center><a  href="../Menu2.php">VOLVER AL MENÚ PRINCIPAL</a> </center>
           <br>
+          
+          <?php echo $mensajeAlerta; ?>
      </body>
 </html>
 
@@ -90,57 +120,3 @@ function ejecutar() {
 }
 
 </script>
-
-<?php
-
-if(isset($_POST['enviar'])){
-
-    if(!$conexion){
-
-        ?>
-        <script type="text/javascript">
-            alert("Error al realizar la conexión");
-        </script>
-        <?php
-
-        exit();
-    }
-
-    $nom_cte   = addslashes($_POST['nombre']);
-    $rfc_cte   = addslashes($_POST['rfc']);
-    $dir       = addslashes($_POST['dir']);
-    $obs       = addslashes($_POST['obs']);
-    $clasif    = addslashes($_POST['clasif']);
-    $ruta      = addslashes($_POST['ruta']);
-    $tipo_pago = addslashes($_POST['tipo_pago']);
-
-    $query = "INSERT INTO clientes
-              (nombre,rfc,dir,obs,clasif,ruta,tipo_pago)
-              VALUES
-              ('$nom_cte','$rfc_cte','$dir','$obs','$clasif','$ruta','$tipo_pago')";
-
-    if(mysqli_query($conexion, $query)){
-
-        ?>
-        <script type="text/javascript">
-            alert("Se insertaron correctamente los datos");
-        </script>
-        <?php
-
-        mysqli_close($conexion);
-
-    }else{
-
-        $error = mysqli_error($conexion);
-
-        ?>
-        <script type="text/javascript">
-            alert("Error al insertar los datos:\n<?php echo addslashes($error); ?>");
-        </script>
-        <?php
-
-        echo "<br><b>Error MySQL:</b> " . $error;
-    }
-}
-
-?>

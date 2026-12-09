@@ -1,20 +1,51 @@
 <?php
-  session_start();
-      require_once("../Conexion/conexion.php");
-      if($_SESSION['user']==null || $_SESSION['user']==''){
-        echo '<br>';
-        echo '<br>';
-        echo '<center> Usted no tiene autorización </center>';
-        echo '<br>';
-        echo '<br>';
-        echo '<center> Inicie sesión de forma correcta </center>';
-        echo '<br>';
-        echo '<br>';
-        echo '<center><a href="./index.php">Iniciar sesión</a></center>';
-        die();
-        //require_once("../Conexion/autorizacion.php");
+  require_once("../Conexion/autorizacion.php");
+  require_once("../Conexion/base_de_datos.php");
+
+  $mensajeAlerta = "";
+
+  if (isset($_POST['enviar'])) {
+      $id        = mb_strtoupper(trim($_POST['id']), 'UTF-8');
+      $nombre    = mb_strtoupper(trim($_POST['nombre_pastel']), 'UTF-8');
+      $linea     = mb_strtoupper(trim($_POST['linea']), 'UTF-8');
+      $mayoreo   = trim($_POST['p_may']);
+      $medio     = trim($_POST['p_medio']);
+      $eventual  = trim($_POST['p_event']);
+      $temporada = trim($_POST['p_temp']);
+      $menudeo   = trim($_POST['p_men']);
+
+      try {
+          $sql = "INSERT INTO pasteles 
+                  (id_producto, pastel, linea, p_mayoreo, p_medio, p_eventual, p_temporada, p_menudeo) 
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+          $sentencia = $conexion->prepare($sql);
+          $sentencia->execute([
+              $id,
+              $nombre,
+              $linea,
+              $mayoreo,
+              $medio,
+              $eventual,
+              $temporada,
+              $menudeo
+          ]);
+
+          $mensajeAlerta = '<script>alert("Se insertaron correctamente los datos");</script>';
+
+      } catch (PDOException $e) {
+          // Código 23000 en SQLSTATE corresponde a clave primaria o índice único duplicado
+          if ($e->getCode() == '23000') {
+              $mensajeAlerta = '<script>alert("Error al insertar los datos\nSe insertaron datos existentes (ID duplicado)");</script>';
+          } else {
+              $errorSeguro = addslashes($e->getMessage());
+              $mensajeAlerta = '<script>alert("Error al insertar los datos:\n' . $errorSeguro . '");</script>';
+          }
+      } finally {
+          $conexion = null;
       }
- ?>
+  }
+?>
 
 <DOCTIPE html>
 <html lang="es">
@@ -77,59 +108,11 @@
        <br>
        <br>
        <br>
+        <?php echo $mensajeAlerta; ?>
     </body>
 
 </html>
 
-
-<?php
-
-
-
-if(isset($_POST['enviar'])){
-
-    if (!$conexion) {
-?>
-      <script type="text/javascript">
-      alert("Error al realizar la conexion");
-      </script>';
-<?php
-        exit();
-    }
-
-
-			$nombre=addslashes($_POST['nombre_pastel']);
-			$id=addslashes($_POST['id']);
-			$linea=addslashes($_POST['linea']);
-			$mayoreo=addslashes($_POST['p_may']);
-			$medio=addslashes($_POST['p_medio']);
-			$eventual=addslashes($_POST['p_event']);
-      $temporada=addslashes($_POST['p_temp']);
-			$menudeo=addslashes($_POST['p_men']);
-
-
-
-      $query="INSERT INTO pasteles(id_producto,pastel,linea,p_mayoreo,p_medio,p_eventual,p_temporada,p_menudeo) VALUES ('$id','$nombre','$linea','$mayoreo','$medio','$eventual','$temporada','$menudeo')";
-
-			 if (mysqli_query($conexion, $query)){
-
-?>
-  				<script type="text/javascript">
-  					alert("Se insertaron correctamente los datos");
-  				</script>
-<?php
-				  mysqli_close($conexion);
-      }else{
-?>
-          <script type="text/javascript">
-            alert("Error al insertar los datos\n Se insertaron datos existentes");
-          </script>
-<?php
-      }
-
-
-}
-?>
 
 <script type="text/javascript">
 

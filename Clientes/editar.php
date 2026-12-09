@@ -1,17 +1,17 @@
 <?php
-if (!isset($_GET["id"])) exit();
-$id = $_GET["id"];
-include_once "../Conexion/base_de_datos.php";
-$sentencia = $base_de_datos->prepare("SELECT * FROM clientes WHERE id_nombre = ?");
-$sentencia->execute([$id]);
-$cliente = $sentencia->fetch(PDO::FETCH_OBJ);
-if ($cliente === FALSE) {
-	echo "¡No existe algún producto con ese ID!";
-	exit();
-}
+	include_once ("../Conexion/base_de_datos.php");
+	include_once ("encabezado.php");
+	if (!isset($_GET["id"])) exit();
+	$id = $_GET["id"];
+	$sentencia = $conexion->prepare("SELECT * FROM clientes WHERE id_nombre = ?");
+	$sentencia->execute([$id]);
+	$cliente = $sentencia->fetch(PDO::FETCH_OBJ);
+	if ($cliente === FALSE) {
+		echo "¡No existe algún producto con ese ID!";
+		exit();
+	}
 
 ?>
-<?php include_once "encabezado.php" ?>
 
 <div class="container mt-5">
 	<h1>Editar cliente: <?php echo $cliente->nombre; ?></h1>
@@ -38,7 +38,7 @@ if ($cliente === FALSE) {
 			<input value="<?php echo $cliente->ruta; ?>" class="form-control" onkeypress="return soloNumeros(event)" name="ruta" required type="text" placeholder="Ruta">
 
 			<label for="precioCompra">Tipo de Pago:</label>
-			<input value="<?php echo $cliente->tipo_pago; ?>" class="form-control" onkeypress="return soloNumeros(event)" name="tipo_pago" required type="text" placeholder="Tipo de pago">
+			<input value="<?php echo $cliente->tipo_pago; ?>" class="form-control" name="tipo_pago" required type="text" placeholder="Tipo de pago">
 
 			<br><br><input class="btn btn-primary" type="submit" value="Guardar">
 			<a class="btn btn-danger" href="./muestraClientes.php">Cancelar</a>

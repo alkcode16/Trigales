@@ -1,19 +1,33 @@
 <?php
-session_start();
+  require_once("../Conexion/autorizacion.php");
+  require_once("../Conexion/base_de_datos.php");
 
-if($_SESSION['user']==null || $_SESSION['user']==''){
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Usted no tiene autorización </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Inicie sesión de forma correcta </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center><a href="./index.php">Iniciar sesión</a></center>';
-  die();
-  //require_once("../Conexion/autorizacion.php");
-}
+  $mensajeAlerta = "";
+
+  if (isset($_POST['enviar'])) {
+      $relleno = mb_strtoupper(trim($_POST['relleno']), 'UTF-8');
+      $precio  = trim($_POST['precio']);
+
+      try {
+          $sql = "INSERT INTO rellenos (nombreRelleno, precio) VALUES (:rell, :pre)";
+          $resultado = $conexion->prepare($sql);
+          $resultado->execute([
+              ':rell' => $relleno,
+              ':pre'  => $precio
+          ]);
+
+          $resultado->closeCursor();
+          $mensajeAlerta = '<script>alert("Se insertaron correctamente los datos");</script>';
+
+      } catch (PDOException $e) {
+          $errorSeguro = addslashes($e->getMessage());
+          $mensajeAlerta = '
+              <script>alert("Error al insertar los datos:\n' . $errorSeguro . '");</script>
+              <br><b>Error en línea ' . $e->getLine() . ':</b> ' . htmlspecialchars($e->getMessage());
+      } finally {
+          $conexion = null;
+      }
+  }
 
 ?>
 
@@ -53,29 +67,7 @@ if($_SESSION['user']==null || $_SESSION['user']==''){
         </form>
         <br>
         <br>
-
+        <?php echo $mensajeAlerta; ?>
     </body>
     <center>  <a href="../Menu2.php">VOLVER AL MENÚ PRINCIPAL</a>  </center>
 </html>
-
-<?php
-     require_once("../Conexion/base_de_datos.php");
-
-     if(isset($_POST['enviar'])){
-        $relleno=addslashes($_POST['relleno']);
-        $precio=addslashes($_POST['precio']);
-    
-
-     try {
-        $sql="INSERT INTO rellenos(nombreRelleno,precio) VALUES (:rell, :pre)";
-        $resultado=$base_de_datos->prepare($sql);
-        $resultado->execute(array(':rell'=>$relleno, ':pre'=>$precio));
-        echo '<script> alert("Se insertaron correctamente los datos");</script>';
-        $resultado->closeCursor();
-  } catch (Exception $e) {
-        echo "Linea del error".$e->getLine();
-  }finally{
-    $base_de_datos=null;
-  }
-}
-?>

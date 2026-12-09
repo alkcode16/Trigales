@@ -1,5 +1,7 @@
 <?php
 
+include_once "../Conexion/base_de_datos.php";
+
 #Salir si alguno de los datos no está presente
 if(
 	!isset($_POST["id_producto"]) ||
@@ -13,8 +15,6 @@ if(
 ) exit();
 
 #Si todo va bien, se ejecuta esta parte del código...
-
-include_once "../Conexion/base_de_datos.php";
 //include("../Conexion/conexion.php");
 $id_producto = $_POST['id_producto'];
 $pastel= $_POST['pastel'];
@@ -25,8 +25,8 @@ $p_eventual = $_POST['p_eventual'];
 $p_temporada = $_POST['p_temporada'];
 $p_menudeo = $_POST['p_menudeo'];
 
-$sentencia = $base_de_datos->prepare("UPDATE pasteles SET pastel = ?, linea = ?, p_mayoreo = ?, p_medio = ?, p_eventual = ?, p_temporada= ?, p_menudeo = ? WHERE id_producto = ?");
-$sentencia2=$base_de_datos->prepare("UPDATE pastelesstock SET pastel = ? WHERE id_producto=?;");
+$sentencia = $conexion->prepare("UPDATE pasteles SET pastel = ?, linea = ?, p_mayoreo = ?, p_medio = ?, p_eventual = ?, p_temporada= ?, p_menudeo = ? WHERE id_producto = ?");
+$sentencia2=$conexion->prepare("UPDATE pastelesstock SET pastel = ? WHERE id_producto=?;");
 $resultado = $sentencia->execute([$pastel, $linea, $p_mayoreo, $p_medio, $p_eventual, $p_temporada, $p_menudeo, $id_producto]);
 $resultado2=$sentencia2->execute([$pastel,$id_producto]);
 if ($resultado===TRUE) {

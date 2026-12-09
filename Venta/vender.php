@@ -1,10 +1,10 @@
 <?php
-
-include_once "encabezado.php";
-require("../Conexion/base_de_datos.php");
-if (!isset($_SESSION["carrito"])) $_SESSION["carrito"] = [];
-$granTotal = 0;
-$piezasVen = 0;
+	require_once("../Conexion/autorizacion.php");
+	require("../Conexion/base_de_datos.php");
+	include_once "encabezado.php";
+	if (!isset($_SESSION["carrito"])) $_SESSION["carrito"] = [];
+	$granTotal = 0;
+	$piezasVen = 0;
 ?>
 <script type="text/javascript">
 	window.onload = function Salida() {
@@ -99,7 +99,7 @@ $piezasVen = 0;
 					<!-- El select de rellenos se rellena con la base de datos -->
 					<?php
 
-					$sentencia = $base_de_datos->prepare("SELECT * FROM rellenos");
+					$sentencia = $conexion->prepare("SELECT * FROM rellenos");
 					$sentencia->execute();
 					$rellenos = $sentencia->fetchAll(PDO::FETCH_OBJ);
 					$i = 0;

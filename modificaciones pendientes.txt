@@ -1,0 +1,11 @@
+--AGREGAR ESTE CAMPO
+ALTER TABLE productos_vendidos
+ADD descripcion VARCHAR(255);
+
+---PASTELES
+ALTER TABLE pasteles
+ADD p_temporada FLOAT(6,2);
+
+---RELLENOS
+ALTER TABLE rellenos
+ADD precio FLOAT(6,2);

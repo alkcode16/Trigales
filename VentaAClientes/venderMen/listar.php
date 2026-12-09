@@ -1,10 +1,10 @@
-<?php include_once "encabezado.php" ?>
-<?php
-//parte donde enseña los productos
-require("../../Conexion/base_de_datos.php");
-//include_once "../base_de_datos.php";
-$sentencia = $base_de_datos->query("SELECT id_producto,pastel,linea,p_menudeo FROM pasteles");
-$productos = $sentencia->fetchAll(PDO::FETCH_OBJ);
+<?php 
+	require_once("../../Conexion/base_de_datos.php");
+	include_once "encabezado.php";
+
+	$sentencia = $conexion->query("SELECT id_producto,pastel,linea,p_menudeo FROM pasteles");
+	$productos = $sentencia->fetchAll(PDO::FETCH_OBJ);
+
 ?>
 <style>
 		.sku{

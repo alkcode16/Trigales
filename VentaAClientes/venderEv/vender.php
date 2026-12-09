@@ -1,12 +1,34 @@
 <?php
-include_once "encabezado.php";
-
+	include_once "encabezadoVentas.php";
+	include_once("../../Conexion/base_de_datos.php");
 //session_start();
-if(!isset($_SESSION["carrito"])) $_SESSION["carrito"] = [];
-$granTotal = 0;
-$piezasVen=0;
-$array=$_SESSION["cliente"];
-$nombre=array_column($array,'nombre');
+	if(!isset($_SESSION["carrito"])) $_SESSION["carrito"] = [];
+	$granTotal = 0;
+	$piezasVen = 0;
+	
+	if (
+		!isset($_SESSION["cliente"]) ||
+		empty($_SESSION["cliente"])
+	) {
+		header("Location: ../elegir.php");
+		exit();
+	}
+
+	$array = $_SESSION["cliente"];
+	$nombre = array_column($array, 'nombre');
+	// $array=$_SESSION["cliente"];
+	// $nombre=array_column($array,'nombre');
+	$sentencia = $conexion->prepare("SELECT * FROM rellenos");
+	$sentencia->execute();
+	$rellenos = $sentencia->fetchAll(PDO::FETCH_OBJ);
+#include_once "encabezado.php";
+#
+#//session_start();
+#if(!isset($_SESSION["carrito"])) $_SESSION["carrito"] = [];
+#$granTotal = 0;
+#$piezasVen=0;
+#$array=$_SESSION["cliente"];
+#$nombre=array_column($array,'nombre');
 ?>
 <script type="text/javascript">
 
@@ -89,13 +111,7 @@ function ejecutar(){
 			<br><input type="text" name="cantidad" value="" placeholder="Cantidad" onkeypress="return soloNumeros(event)" maxlength="03" required>
 			<input type="text" name="texto" maxlength="25" placeholder="Texto (OPCIONAL)">
 		<!-- El select de rellenos se rellena con la base de datos -->
-		<?php
-			require("../../Conexion/base_de_datos.php");
-			$sentencia = $base_de_datos->prepare("SELECT * FROM rellenos");
-			$sentencia->execute();
-			$rellenos= $sentencia->fetchAll(PDO::FETCH_OBJ);
 
-		?>
 		<select name="relleno">
 			<option disabled>--Relleno de : --</option>
 			<option value="0">Sin relleno</option>

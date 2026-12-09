@@ -1,21 +1,11 @@
 <?php
 //require_once("../Conexion/autorizacion.php");
-session_start();
-require_once("../Conexion/base_de_datos.php");
+  require_once("../Conexion/autorizacion.php");
+  require_once("../Conexion/base_de_datos.php");
+  include("../funciones/funciones.php");
 
-if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Usted no tiene autorización </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Inicie sesión de forma correcta </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center><a href="../index.php">Iniciar sesión</a></center>';
-  die();
-  //require_once("../Conexion/autorizacion.php");
-}
+  $sentencia = $conexion->query("SELECT * FROM rellenos");
+  $rellenos = $sentencia->fetchAll(PDO::FETCH_OBJ);
 ?>
 
 <!DOCTYPE html>
@@ -89,13 +79,6 @@ if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
     text-decoration: none;
   }
 </style>
-
-<?php include("../funciones/funciones.php"); ?>
-
-<?php
-$sentencia = $base_de_datos->query("SELECT * FROM rellenos");
-$rellenos = $sentencia->fetchAll(PDO::FETCH_OBJ);
-?>
 
 <div class="mt-5">
   <header>

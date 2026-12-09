@@ -1,25 +1,8 @@
 <?php
-session_start();
-error_reporting(0);
-require_once("Conexion/conexion.php");
-if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Usted no tiene autorización </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Inicie sesión de forma correcta </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center><a href="./index.php">Iniciar sesión</a></center>';
-  die();
-  //require_once("../Conexion/autorizacion.php");
-}
-
+  require_once("./Conexion/autorizacion.php");
 ?>
 <!DOCTYPE html>
 <html>
-
 <head>
 
   <?php include("funciones/funciones.php"); ?>
@@ -47,56 +30,6 @@ if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
 </style>
 
 <body onload="deshabilitaRetroceso()" style="background:#23B835">
-
-  <!-- <ul>
-   <li><a href="#EL SABOR DE LA CALIDAD">Inicio</a></li>
-   <li class="dropdown">
-     <a href="javascript:void(0)" class="dropbtn">Clientes</a>
-     <div class="dropdown-content">
-       <a href="Clientes/Registro.php">Registrar Clientes</a>
-       <a href="Clientes/muestraClientes.php">Mostrar todos los Clientes</a>
-       <a href="Clientes/Actualizar_clientes.php">Modificar Clientes</a>
-     </div>
-   </li>
-   <li class="dropdown">
-     <a href="javascript:void(0)" class="dropbtn">Pasteles</a>
-     <div class="dropdown-content">
-       <a href="Pasteles/Pasteles.php">Registrar Pastel</a>
-       <a href="Pasteles/muestraPasteles.php">Mostrar todos los Pasteles</a>
-       <a href="Pasteles/ActualizarPrecios.php">Modificar Pasteles</a>
-        <a href="Pasteles/detalleRegistro.php">Ver detalles del Articulo</a>
-             Agregamos la linea de rellenos 
-       <a href="Rellenos/registroRellenos.php">Registrar Relleno</a>
-       <a href="Rellenos/muestraRellenos.php">Mostrar Rellenos</a>
-     </div>
-   </li>
-
-
-   <li class="dropdown">
-     <a href="javascript:void(0)" class="dropbtn">Ventas</a>
-     <div class="dropdown-content">
-       <a href="VentaAClientes/elegir.php">Hacer Venta a Clientes</a>
-       <a href="./redireccionar.php">Venta de Mostrador</a>
-      <a href="Pasteles/ventas.php">Mostrar Ventas</a>
-     </div>
-   </li>
-
-   <li class="dropdown">
-     <a href="javascript:void(0)" class="dropbtn">Salida</a>
-     <div class="dropdown-content">
-       <a href="Salida/salida.php">Mostrar Salida</a>
-       <a href="Salida/salidaReporte.php">Descargar PDF</a>
-     </div>
-   </li>
-   <li class="dropdown">
-     <a href="javascript:void(0)" class="dropbtn">Detalle</a>
-     <div class="dropdown-content">
-       <a href="Reportes/totalVentas.php">Ventas del día</a>
-     </div>
-   </li>
-
-   <li style="float:right"><a onclick="myFunction2()">Salir</a></li>
- </ul> -->
   <!-- Menu dropdown -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <a class="navbar-brand mx-4" href="#">
@@ -116,7 +49,7 @@ if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
             <ul class="dropdown-menu menu_content" aria-labelledby="navbarDropdownMenuLink">
               <li><a class="dropdown-item" href="Clientes/Registro.php">Registrar Clientes</a></li>
               <li><a class="dropdown-item" href="Clientes/muestraClientes.php">Mostrar todos los Clientes</a></li>
-              <li><a class="dropdown-item" href="Clientes/Actualizar_clientes.php">Modificar Clientes</a></li>
+              <!-- <li><a class="dropdown-item" href="Clientes/Actualizar_clientes.php">Modificar Clientes</a></li> -->
             </ul>
           </li>
           <li class="nav-item dropdown">

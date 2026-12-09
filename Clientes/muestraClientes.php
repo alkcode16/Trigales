@@ -1,21 +1,12 @@
 <?php
 //require_once("../Conexion/autorizacion.php");
-session_start();
-require_once("../Conexion/base_de_datos.php");
+  require_once("../Conexion/autorizacion.php");
+  require_once("../Conexion/base_de_datos.php");
+  include("../funciones/funciones.php");
 
-if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Usted no tiene autorización </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center> Inicie sesión de forma correcta </center>';
-  echo '<br>';
-  echo '<br>';
-  echo '<center><a href="../index.php">Iniciar sesión</a></center>';
-  die();
-  //require_once("../Conexion/autorizacion.php");
-}
+  $sentencia = $conexion->query("SELECT * FROM clientes ORDER BY id_nombre DESC");
+  $clientes = $sentencia->fetchAll(PDO::FETCH_OBJ);
+
 ?>
 
 <!DOCTYPE html>
@@ -58,12 +49,7 @@ if ($_SESSION['user'] == null || $_SESSION['user'] == '') {
   }
 </style>
 
-<?php include("../funciones/funciones.php"); ?>
 
-<?php
-$sentencia = $base_de_datos->query("SELECT * FROM clientes");
-$clientes = $sentencia->fetchAll(PDO::FETCH_OBJ);
-?>
 
 <div class="mt-5">
   <header>
@@ -84,6 +70,7 @@ $clientes = $sentencia->fetchAll(PDO::FETCH_OBJ);
           <thead class="text-center">
             <tr>
               <th>No. de Cliente</th>
+              <th>Id registro</th>
               <th>Nombre</th>
               <th>RFC</th>
               <th>Dirección</th>
@@ -101,6 +88,7 @@ $clientes = $sentencia->fetchAll(PDO::FETCH_OBJ);
             foreach ($clientes as $datos) { ?>
               <tr>
                 <td class="text-center"><?php echo $i ?></td>
+                <td><?php echo $datos->id_nombre ?></td>
                 <td><?php echo $datos->nombre ?></td>
                 <td><?php echo $datos->rfc ?></td>
                 <td><?php echo $datos->dir ?></td>
@@ -176,6 +164,5 @@ $clientes = $sentencia->fetchAll(PDO::FETCH_OBJ);
     document.getElementById("ejemplo").innerHTML = mensaje;
   }
 </script>
-
 
 </html>

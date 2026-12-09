@@ -1,9 +1,18 @@
 <?php
+    
+    session_start();
 
-session_start();
+    unset($_SESSION["carrito"]);
+    $_SESSION["carrito"] = [];
+    // $_SESSION["cliente"] = [];
 
-unset($_SESSION["carrito"]);
-$_SESSION["carrito"] = [];
+    header("Location: ./vender.php?status=2");
+    exit();
 
-header("Location: ./vender.php?status=2");
+#session_start();
+#
+#unset($_SESSION["carrito"]);
+#$_SESSION["carrito"] = [];
+#
+#header("Location: ./vender.php?status=2");
 ?>
