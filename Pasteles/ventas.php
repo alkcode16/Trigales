@@ -15,17 +15,17 @@ $sql = "
         v.rfc,
         v.direccion,
         GROUP_CONCAT(
-			P.id_producto,
-			'|#|',
-			IFNULL(pv.descripcion, ''),
-			'|#|',
-			pv.cantidad,
-			'|#|',
-			pv.precio,
-			'|#|',
-			pv.subtotal
-			SEPARATOR '|@@|'
-		) AS pasteles
+            p.id_producto,
+            '|#|',
+            IFNULL(pv.descripcion, ''),
+            '|#|',
+            pv.cantidad,
+            '|#|',
+            pv.precio,
+            '|#|',
+            pv.subtotal
+            SEPARATOR '|@@|'
+        ) AS pasteles
     FROM ventas v
     INNER JOIN productos_vendidos pv
         ON pv.id_venta = v.id
@@ -41,195 +41,256 @@ $ventas = $sentencia->fetchAll(PDO::FETCH_OBJ);
 
 ?>
 
-<script type="text/javascript">
-    window.onload = function Salida() {
-        setTimeout('ejecutar()', hora());
+<style>
+
+body{
+    background-color:#121417;
+    color:#e9ecef;
+}
+
+.card-dark-custom{
+    background-color:#1b1e22;
+    border:1px solid #2c3136;
+}
+
+.table-dark-custom{
+    --bs-table-bg:#1b1e22;
+    --bs-table-striped-bg:#22262b;
+    --bs-table-hover-bg:rgba(255,193,7,.08);
+    --bs-table-border-color:#2c3136;
+}
+
+.table-dark-custom thead th{
+    background-color:#0d0f12 !important;
+    color:#ffc107 !important;
+    border-bottom:2px solid #2c3136;
+    text-transform:uppercase;
+    font-size:.85rem;
+    letter-spacing:.03em;
+}
+
+.subtabla thead th{
+    background-color:#22262b !important;
+    color:#ffc107 !important;
+    text-transform:none;
+}
+
+.table tbody td{
+    vertical-align:middle;
+}
+
+</style>
+
+<script>
+
+window.onload = function Salida() {
+    setTimeout(ejecutar, hora());
+}
+
+function hora() {
+
+    var horaActual = new Date();
+    var horaProgramada = new Date();
+
+    horaProgramada.setHours(23);
+    horaProgramada.setMinutes(55);
+    horaProgramada.setSeconds(0);
+
+    return horaProgramada.getTime() - horaActual.getTime();
+}
+
+function ejecutar() {
+
+    if (hora() <= 0) {
+        window.location = "../Salida/salidaReporte.php";
     }
 
-    function hora() {
-        horaActual = new Date();
-        horaProgramada = new Date();
+}
 
-        horaProgramada.setHours(23);
-        horaProgramada.setMinutes(55);
-        horaProgramada.setSeconds(0);
-
-        return horaProgramada.getTime() - horaActual.getTime();
-    }
-
-    function ejecutar() {
-
-        if (hora() <= 0) {
-            window.location = "../Salida/salidaReporte.php";
-        }
-
-    }
 </script>
 
-<div class="mt-5">
+<div class="container-fluid px-3 px-md-4 pb-5">
 
-    <h1>Ventas Trigales de Oro®</h1>
+    <div class="row justify-content-center">
 
-    <div class="table-responsive mt-3 mb-3">
+        <div class="col-12">
 
-        <table class="table table-bordered">
+            <div class="card card-dark-custom shadow-lg rounded-4 overflow-hidden">
 
-            <thead>
+                <div class="card-header bg-black bg-opacity-50 border-bottom border-secondary border-opacity-25 py-3 px-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
 
-                <tr>
-                    <th class="bg-success text-center text-white">
-                        No. Venta
-                    </th>
+                    <h4 class="mb-0 text-light fw-bold">
+                        Ventas Trigales de Oro
+                        <span class="text-warning fs-6 fw-normal ms-2">
+                            | Últimas <?php echo count($ventas); ?> ventas
+                        </span>
+                    </h4>
 
-                    <th class="bg-success text-center text-white">
-                        Fecha
-                    </th>
+                </div>
 
-                    <th class="bg-success text-center text-white">
-                        Cliente
-                    </th>
+                <div class="card-body p-3 p-md-4">
 
-                    <th class="bg-success text-center text-white">
-                        Pago
-                    </th>
+                    <div class="table-responsive">
 
-                    <th class="bg-success text-center text-white">
-                        Productos vendidos
-                    </th>
+                        <table class="table table-bordered table-striped table-hover table-dark-custom align-middle mb-0">
 
-                    <th class="bg-success text-center text-white">
-                        Total
-                    </th>
+                            <thead>
 
-                    <th class="bg-success text-center text-white">
-                        Ver nota
-                    </th>
-                </tr>
+                                <tr>
 
-            </thead>
+                                    <th>No. Venta</th>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Pago</th>
+                                    <th>Productos vendidos</th>
+                                    <th>Total</th>
+                                    <th>Ver nota</th>
 
-            <tbody>
+                                </tr>
 
-                <?php foreach ($ventas as $venta) { ?>
+                            </thead>
 
-                    <tr>
+                            <tbody>
 
-                        <td class="text-center">
-                            <?php echo $venta->id; ?>
-                        </td>
+                                <?php foreach ($ventas as $venta) { ?>
 
-                        <td class="text-center">
-                            <?php echo $venta->fecha; ?>
-                        </td>
+                                <tr>
 
-                        <td class="text-center">
-                            <?php echo $venta->nombre; ?>
-                        </td>
+                                    <td class="text-center fw-bold text-warning">
+                                        <?php echo $venta->id; ?>
+                                    </td>
 
-                        <td class="text-center">
-                            <?php echo $venta->pago; ?>
-                        </td>
+                                    <td class="text-center">
+                                        <?php echo $venta->fecha; ?>
+                                    </td>
 
-                        <td>
+                                    <td>
+                                        <?php echo htmlspecialchars($venta->nombre); ?>
+                                    </td>
 
-                            <table class="table table-bordered">
+                                    <td class="text-center">
+                                        <span class="badge bg-info">
+                                            <?php echo htmlspecialchars($venta->pago); ?>
+                                        </span>
+                                    </td>
 
-                                <thead>
+                                    <td>
 
-                                    <tr>
-                                        <th class="bg-warning text-center">
-                                            Código
-                                        </th>
+                                        <table class="table table-bordered table-sm subtabla mb-0">
 
-                                        <th class="bg-warning text-center">
-                                            Cantidad
-                                        </th>
+                                            <thead>
 
-                                        <th class="bg-warning text-center">
-                                            Descripción
-                                        </th>
+                                                <tr>
 
-                                        <th class="bg-warning text-center">
-                                            Precio
-                                        </th>
+                                                    <th class="text-center">
+                                                        Código
+                                                    </th>
 
-                                        <th class="bg-warning text-center">
-                                            Subtotal
-                                        </th>
-                                    </tr>
+                                                    <th class="text-center">
+                                                        Cantidad
+                                                    </th>
 
-                                </thead>
+                                                    <th class="text-center">
+                                                        Descripción
+                                                    </th>
 
-                                <tbody>
+                                                    <th class="text-center">
+                                                        Precio
+                                                    </th>
 
-                                    <?php
+                                                    <th class="text-center">
+                                                        Subtotal
+                                                    </th>
 
-                                        foreach (explode('|@@|', $venta->pasteles) as $productosConcatenados) {
-    				                        $producto = explode('|#|', $productosConcatenados);
+                                                </tr>
 
-                                            if (count($producto) < 5) {
-                                                continue;
-                                            }
+                                            </thead>
 
-                                    ?>
+                                            <tbody>
 
-                                        <tr>
+                                            <?php
 
-                                            <td class="text-center">
-                                                <?php echo $producto[0]; ?>
-                                            </td>
+                                            foreach (explode('|@@|', $venta->pasteles) as $productosConcatenados) {
 
-                                            <td class="text-center">
-                                                <?php echo $producto[2]; ?>
-                                            </td>
+                                                $producto = explode('|#|', $productosConcatenados);
 
-                                            <td>
-                                                <?php echo $producto[1]; ?>
-                                            </td>
+                                                if (count($producto) < 5) {
+                                                    continue;
+                                                }
 
-                                            <td class="text-center">
-                                                <?php echo number_format((float)$producto[3], 2); ?>
-                                            </td>
+                                            ?>
 
-                                            <td class="text-center">
-                                                <?php echo number_format((float)$producto[4], 2); ?>
-                                            </td>
+                                                <tr>
 
-                                        </tr>
+                                                    <td class="text-center">
+                                                        <?php echo $producto[0]; ?>
+                                                    </td>
 
-                                    <?php } ?>
+                                                    <td class="text-center">
+                                                        <?php echo $producto[2]; ?>
+                                                    </td>
 
-                                </tbody>
+                                                    <td>
+                                                        <?php echo htmlspecialchars($producto[1]); ?>
+                                                    </td>
 
-                            </table>
+                                                    <td class="text-center">
+                                                        $
+                                                        <?php echo number_format((float)$producto[3], 2); ?>
+                                                    </td>
 
-                        </td>
+                                                    <td class="text-center">
+                                                        $
+                                                        <?php echo number_format((float)$producto[4], 2); ?>
+                                                    </td>
 
-                        <td class="text-center">
-                            $ <?php echo number_format($venta->total, 2); ?>
-                        </td>
+                                                </tr>
 
-                        <td class="text-center">
-                            <a class="btn btn-warning" href="<?php echo "../Reportes/notaMaestra.php?id=" . $venta->id ?>">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
+                                            <?php } ?>
 
-                    </tr>
+                                            </tbody>
 
-                <?php } ?>
+                                        </table>
 
-            </tbody>
+                                    </td>
 
-        </table>
+                                    <td class="text-center">
 
-    </div>
+                                        <span class="fw-bold text-success fs-5">
+                                            $<?php echo number_format($venta->total, 2); ?>
+                                        </span>
 
-    <div class="text-center mt-3 mb-3">
+                                    </td>
 
-        <a class="btn btn-primary" href="../Menu2.php">
-            Volver al Menú Principal
-        </a>
+                                    <td class="text-center">
+
+                                        <a
+                                            class="btn btn-warning btn-sm text-dark fw-bold"
+                                            target="_blank"
+                                            href="<?php echo '../Reportes/notaMaestra.php?id=' . $venta->id; ?>"
+                                            title="Ver nota">
+
+                                            <i class="fa fa-file-invoice"></i>
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                                <?php } ?>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
