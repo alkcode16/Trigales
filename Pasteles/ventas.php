@@ -211,7 +211,7 @@ $ventas = $sentencia->fetchAll(PDO::FETCH_OBJ);
 
                         <td class="text-center">
                             <a class="btn btn-warning" href="<?php echo "../Reportes/notaMaestra.php?id=" . $venta->id ?>">
-                                <i class="fa fa-edit"></i>
+                                <i class="fa fa-trash"></i>
                             </a>
                         </td>
 

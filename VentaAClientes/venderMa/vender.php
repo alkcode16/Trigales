@@ -155,42 +155,6 @@ function ejecutar(){
 			</tbody>
 		</table>
 <br>
-<?php
-/*
-$array=$_SESSION["cliente"];
-print_r($_SESSION["cliente"]);
-
-echo "<br>";
-$id=array_column($array,'id_nombre');
-//print_r($id);
-echo $id[0];
-echo "<br>";
-$nombre=array_column($array,'nombre');
-//print_r($nombre);
-echo $nombre[0];
-echo "<br>";
-$rfc=array_column($array,'rfc');
-//print_r($rfc);
-$rfc[0];
-echo "<br>";
-$dir=array_column($array,'dir');
-//print_r($dir);
-echo $dir[0];
-echo "<br>";
-$obs=array_column($array,'obs');
-//print_r($obs);
-echo $obs[0];
-$direccion=$dir[0]." ".$obs[0];
-echo $direccion;
-echo "<br>";
-$clasif=array_column($array,'clasif');
-//print_r($clasif);
-echo $clasif[0];
-echo "<br>";
-$tipo_pago=array_column($array,'tipo_pago');
-//print_r($tipo_pago);
-echo $tipo_pago[0];*/
- ?>
 		<h3>Total: $ <?php echo $granTotal; ?></h3>
 		<h3>Total piezas: <?php echo $piezasVen; ?></h3>
 

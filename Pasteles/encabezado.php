@@ -37,15 +37,27 @@
 			document.getElementById("demo").innerHTML = txt;
 		}
 	</script>
-	<style>
-		th {
-			background: yellow;
-		}
+	  <style>
+    body {
+      background-color: #121417;
+      color: #e9ecef;
+    }
+    .card-dark-custom {
+      background-color: #1b1e22;
+      border: 1px solid #2c3136;
+    }
+    .form-control:focus {
+      border-color: #ffc107;
+      box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.2);
+    }
+    .uppercase-input {
+      text-transform: uppercase;
+    }
 
-		.nav navbar-nav {
-			background: green;
-		}
-	</style>
+	th,td{
+		color: white;
+	}
+  </style>
 
 </head>
 
