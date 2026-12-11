@@ -85,6 +85,11 @@
           <a href="Registro.php" class="btn btn-warning btn-sm fw-bold text-dark px-3">
             <i class="fa fa-plus me-1"></i> Nuevo Cliente
           </a>
+          <form action="../Reportes/ListaClientes.php" method="post" class="m-0">
+            <button class="btn btn-warning fw-bold text-dark px-4" type="submit">
+              <i class="fa fa-file-alt me-1"></i> GENERAR REPORTE
+            </button>
+          </form>
           <!-- <a href="../Menu2.php" class="btn btn-outline-light btn-sm px-3">
             <i class="fa fa-arrow-left me-1"></i> Volver al Menú Principal
           </a> -->
@@ -187,9 +192,9 @@
 
         <!-- Pie de acciones: Reporte y regreso al menú -->
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 pt-4 mt-4 border-top border-secondary border-opacity-25">
-          <a href="../Menu2.php" class="btn btn-outline-light px-4">
+          <!-- <a href="../Menu2.php" class="btn btn-outline-light px-4">
             VOLVER AL MENÚ PRINCIPAL
-          </a>
+          </a> -->
 
           <form action="../Reportes/ListaClientes.php" method="post" class="m-0">
             <button class="btn btn-warning fw-bold text-dark px-4" type="submit">

@@ -165,16 +165,17 @@
                 <!-- Tipo de Pago -->
                 <div class="col-12 col-md-6">
                   <label for="tipo_pago" class="form-label fw-semibold text-light text-opacity-75">Tipo de Pago <span class="text-warning">*</span></label>
-                  <input 
-                    type="text" 
+                  <select
                     id="tipo_pago"
-                    maxlength="7" 
-                    name="tipo_pago" 
-                    placeholder="CRÉDITO Ó CONTADO" 
-                    class="form-control bg-dark text-white border-secondary uppercase-input" 
-                    onkeyup="this.value=this.value.toUpperCase();"
-                    required
-                  >
+                    name="tipo_pago"
+                    class="form-select bg-dark text-white border-secondary"
+                    required>
+
+                    <option value="">Seleccione un tipo de pago</option>
+                    <option value="CONTADO">CONTADO</option>
+                    <option value="CREDITO">CRÉDITO</option>
+
+                  </select>
                 </div>
 
                 <!-- Dirección -->
@@ -195,33 +196,34 @@
                 <!-- Clasificación -->
                 <div class="col-12 col-md-6">
                   <label for="clasif" class="form-label fw-semibold text-light text-opacity-75">Clasificación <span class="text-warning">*</span></label>
-                  <input 
-                    type="text" 
+                  <select
                     id="clasif"
-                    maxlength="1" 
-                    name="clasif" 
-                    onkeypress="return soloNumeros(event)" 
-                    onpaste="return false" 
-                    placeholder="1, 2, 3 ó 4" 
-                    class="form-control bg-dark text-white border-secondary" 
-                    required
-                  >
+                    name="clasif"
+                    class="form-select bg-dark text-white border-secondary"
+                    required>
+
+                    <option value="">Seleccione una clasificación</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+
+                  </select>
                 </div>
 
                 <!-- Ruta -->
                 <div class="col-12 col-md-6">
                   <label for="ruta" class="form-label fw-semibold text-light text-opacity-75">Ruta <span class="text-warning">*</span></label>
-                  <input 
-                    type="text" 
+                  <select
                     id="ruta"
-                    maxlength="1" 
-                    name="ruta" 
-                    onkeypress="return soloNumeros(event)" 
-                    onpaste="return false" 
-                    placeholder="1 ó 2" 
-                    class="form-control bg-dark text-white border-secondary" 
-                    required
-                  >
+                    name="ruta"
+                    class="form-select bg-dark text-white border-secondary"
+                    required>
+                    <option value="">Seleccione una ruta</option>
+                    <option value="1">Ruta 1</option>
+                    <option value="2">Ruta 2</option>
+                  </select>
                 </div>
 
                 <!-- Observaciones -->

@@ -233,9 +233,18 @@
         <a href="respaldo.php" target="mainFrame" onclick="abrirPantalla()" class="btn btn-outline-warning btn-sm fw-semibold">
           💾 Generar respaldo
         </a>
-        <button type="button" class="btn btn-outline-danger btn-sm" onclick="myFunction2()">
+        <!-- <button type="button" class="btn btn-outline-danger btn-sm" onclick="myFunction2()">
           Cerrar sesión
+        </button> -->
+        <button
+            type="button"
+            class="btn btn-outline-danger btn-sm"
+            data-bs-toggle="modal"
+            data-bs-target="#modalCerrarSesion">
+
+            Cerrar sesión
         </button>
+
       </div>
     </nav>
 
@@ -332,5 +341,6 @@
       window.location = "Salida/salidaReporte.php";
     }
   </script>
+  <?php include_once("./shared/modal-confirmacion.php"); ?>
 </body>
 </html>
