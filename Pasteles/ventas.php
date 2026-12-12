@@ -160,11 +160,11 @@ function ejecutar() {
                                         <?php echo $venta->id; ?>
                                     </td>
 
-                                    <td class="text-center">
+                                    <td class="text-white fw-semibold text-center">
                                         <?php echo $venta->fecha; ?>
                                     </td>
 
-                                    <td>
+                                    <td class="text-white fw-semibold">
                                         <?php echo htmlspecialchars($venta->nombre); ?>
                                     </td>
 
@@ -190,7 +190,7 @@ function ejecutar() {
                                                         Cantidad
                                                     </th>
 
-                                                    <th class="text-center">
+                                                    <th class="text-white fw-semibold text-center">
                                                         Descripción
                                                     </th>
 
